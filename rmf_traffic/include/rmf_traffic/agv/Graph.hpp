@@ -167,6 +167,18 @@ public:
     /// Get all the internal vertices in this zone.
     std::vector<Graph::ZoneProperties::InternalVertex> internal_vertices() const;
 
+    /// Whether a GoToPlace task may target this zone. Defaults to true.
+    bool allow_go_to_place() const;
+
+    /// Set whether a GoToPlace task may target this zone.
+    ZoneProperties& set_allow_go_to_place(bool allow);
+
+    /// Whether a GoToZone task may target this zone. Defaults to true.
+    bool allow_go_to_zone() const;
+
+    /// Set whether a GoToZone task may target this zone.
+    ZoneProperties& set_allow_go_to_zone(bool allow);
+
     /// Constructor
     ZoneProperties(
       std::string name,

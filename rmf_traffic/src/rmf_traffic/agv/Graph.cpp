@@ -183,6 +183,9 @@ public:
   
   std::unordered_map<std::string, InternalVertex> internal_vertices;
 
+  bool allow_go_to_place = true;
+  bool allow_go_to_zone = true;
+
   template<typename... Args>
   static ZoneProperties make(Args&& ... args)
   {
@@ -252,6 +255,34 @@ auto Graph::ZoneProperties::internal_vertices() const -> std::vector<Graph::Zone
   }
 
   return ivs;
+}
+
+//==============================================================================
+bool Graph::ZoneProperties::allow_go_to_place() const
+{
+  return _pimpl->allow_go_to_place;
+}
+
+//==============================================================================
+auto Graph::ZoneProperties::set_allow_go_to_place(bool allow)
+-> ZoneProperties&
+{
+  _pimpl->allow_go_to_place = allow;
+  return *this;
+}
+
+//==============================================================================
+bool Graph::ZoneProperties::allow_go_to_zone() const
+{
+  return _pimpl->allow_go_to_zone;
+}
+
+//==============================================================================
+auto Graph::ZoneProperties::set_allow_go_to_zone(bool allow)
+-> ZoneProperties&
+{
+  _pimpl->allow_go_to_zone = allow;
+  return *this;
 }
 
 //==============================================================================
